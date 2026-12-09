@@ -1,0 +1,44 @@
+/* Feature requests page (feedback.html). Read-only mirror of the app's board.
+   Nav, footer and the primary button come from landing.css; this file is the list only. */
+.fb-main { max-width: 720px; margin: 0 auto; padding: 40px 20px 72px; min-height: 60vh; }
+.fb-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.fb-h1 { margin: 0; font-size: 36px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; color: var(--ink); }
+.fb-cta { padding: 12px 20px; font-size: 15px; }
+
+.fb-status { margin: 24px 0; font-size: 16px; font-weight: 500; color: var(--secondary); }
+.fb-status[hidden] { display: none; }
+
+.fb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.fb-list[hidden] { display: none; }
+.fb-row {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 12px;
+  padding: 12px 14px;
+}
+.fb-vote {
+  flex: 0 0 auto; width: 48px; padding: 6px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  border: 2px solid var(--ink); border-radius: 8px;
+  font-size: 15px; font-weight: 800; line-height: 1; color: var(--ink);
+}
+.fb-vote svg { width: 12px; height: 12px; display: block; }
+.fb-body { min-width: 0; flex: 1; padding-top: 2px; }
+.fb-title { margin: 0; font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.fb-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--secondary); }
+.fb-meta:empty { display: none; }
+.fb-chip {
+  display: inline-block; padding: 3px 9px; border: 1.5px solid var(--ink); border-radius: 999px;
+  font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--ink);
+}
+.fb-replies { display: inline-flex; align-items: center; gap: 4px; }
+.fb-replies svg { width: 14px; height: 14px; display: block; }
+
+.fb-skel { height: 74px; border-radius: 12px; border: 2px solid #e6e6e6; background: #f1f1f1; animation: fb-pulse 1.2s ease-in-out infinite; }
+@keyframes fb-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .fb-skel { animation: none; } }
+
+@media (max-width: 768px) {
+  .fb-main { padding: 28px 20px 56px; }
+  .fb-h1 { font-size: 30px; }
+  .fb-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+}

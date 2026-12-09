@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Feature requests - Dance Journal</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/app-icon.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="description" content="Feature requests for Dance Journal. See what dancers are asking for and what has shipped, then vote in the app.">
+  <link rel="canonical" href="https://dancejournal.app/feedback.html">
+  <meta property="og:title" content="Feature requests - Dance Journal">
+  <meta property="og:description" content="See what dancers are asking for and what has shipped, then vote in the app.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dancejournal.app/feedback.html">
+  <meta property="og:image" content="https://dancejournal.app/assets/social/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Feature requests - Dance Journal">
+  <meta name="twitter:description" content="See what dancers are asking for and what has shipped, then vote in the app.">
+  <meta name="twitter:image" content="https://dancejournal.app/assets/social/og-card.png">
+  <meta name="theme-color" content="#FAFAFA">
+  <link rel="stylesheet" href="assets/landing.css?v=106">
+  <link rel="stylesheet" href="assets/feedback.css?v=1">
+  <!-- Cloudflare Web Analytics -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "11651d9885e34755b7715f68c4ef9fc0"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+  <script>
+    // Runs before body paints so the install-link href can be set before the user clicks.
+    // Apple ecosystem (iOS/iPadOS/macOS) → App Store; everything else → Play Store.
+    (function () {
+      var ua = navigator.userAgent;
+      var platform = navigator.platform || '';
+      var isIOS = /iPhone|iPad|iPod/.test(ua) ||
+                  (platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      var isMac = !isIOS && /Mac/.test(platform);
+      var cls = isIOS ? 'platform-ios'
+              : isAndroid ? 'platform-android'
+              : isMac ? 'platform-macos'
+              : 'platform-other';
+      document.documentElement.classList.add(cls);
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="dz-nav">
+    <a class="dj-wordmark dz-nav-wm" href="./" aria-label="Dance Journal home">
+      <span class="dj-mark dj-mark-img">
+        <img src="assets/icons/app-icon.png" alt="" width="40" height="40" loading="eager">
+      </span>
+      <span class="dj-word">Dance Journal</span>
+    </a>
+    <div class="dz-nav-pages">
+      <a href="library/" class="dz-nav-library">Library</a>
+      <a href="changelog.html" class="dz-nav-whatsnew">What's new</a>
+      <a href="feedback.html" class="dz-nav-feedback" aria-current="page">Feedback</a>
+    </div>
+    <div class="dz-nav-right">
+      <a href="#" target="_blank" rel="noopener" class="dz-nav-cta" data-install-link>
+        <span class="dz-store-glyph" data-store-glyph aria-hidden="true"></span>
+        <span>Get the app</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="fb-main">
+    <div class="fb-head">
+      <h1 class="fb-h1">Feature requests</h1>
+      <a href="#" target="_blank" rel="noopener" class="dj-btn fb-cta" data-install-link data-install-label="Vote in the app">Vote in the app</a>
+    </div>
+    <div id="fb-status" class="fb-status" role="status" aria-live="polite" hidden></div>
+    <ol id="fb-list" class="fb-list" hidden></ol>
+    <noscript><p class="fb-status">Feature requests need JavaScript to load.</p></noscript>
+  </main>
+
+  <footer class="dz-footer">
+    <div class="links">
+      <a href="library/">Library</a>
+      <a href="changelog.html">What's new</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </div>
+    <div class="copyright">© 2026 Dance Journal</div>
+  </footer>
+
+  <script src="assets/landing.js?v=36" defer></script>
+  <script src="assets/feedback.js?v=1" defer></script>
+</body>
+</html>

@@ -190,15 +190,19 @@ a { color: inherit; }
 .dz-nav-pages { display: flex; align-items: center; margin: 0 auto 0 44px; }
 .dz-nav-right { display: flex; align-items: center; }
 .dz-nav-library,
-.dz-nav-whatsnew {
+.dz-nav-whatsnew,
+.dz-nav-feedback {
   font-family: var(--font-sans); font-size: 15px; font-weight: 700; line-height: 1;
   color: var(--ink); text-decoration: none; white-space: nowrap;
 }
-.dz-nav-whatsnew { margin-left: 26px; }
+.dz-nav-whatsnew,
+.dz-nav-feedback { margin-left: 26px; }
 .dz-nav-library:hover,
-.dz-nav-whatsnew:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.dz-nav-whatsnew:hover,
+.dz-nav-feedback:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .dz-nav-library:focus-visible,
-.dz-nav-whatsnew:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.dz-nav-whatsnew:focus-visible,
+.dz-nav-feedback:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
 /* "Get the app" on desktop / unknown platforms: a button that opens App Store / Google Play
    (built by initInstallLinks in landing.js). Phones get a direct store link instead. */
@@ -804,19 +808,21 @@ button.dz-nav-cta { line-height: 1; }
   .dz-nav-wm .dj-word { transition-delay: 200ms; }
   .dz-nav.scrolled .dz-nav-wm .dj-word { transition-delay: 0ms; }
   .dz-nav-library,
-  .dz-nav-whatsnew {
+  .dz-nav-whatsnew,
+  .dz-nav-feedback {
     display: inline-block; overflow: hidden;
     max-width: 0; opacity: 0; visibility: hidden; margin-left: 0;
     transition: max-width 240ms ease, opacity 180ms ease, margin-left 240ms ease, visibility 240ms;
   }
   .dz-nav.scrolled .dz-nav-library,
-  .dz-nav.scrolled .dz-nav-whatsnew {
+  .dz-nav.scrolled .dz-nav-whatsnew,
+  .dz-nav.scrolled .dz-nav-feedback {
     max-width: 160px; opacity: 1; visibility: visible; margin-left: 14px;
     transition-delay: 200ms;
   }
   .dz-nav.scrolled .dz-nav-library { margin-left: 0; }
   .dz-nav-pages { margin: 0 12px 0 auto; }
-  .dz-nav-library, .dz-nav-whatsnew { font-size: 14px; }
+  .dz-nav-library, .dz-nav-whatsnew, .dz-nav-feedback { font-size: 14px; }
   .dz-nav-cta { padding: 7px 12px; font-size: 13px; gap: 6px; }
   .dz-nav-cta svg { width: 13px; height: 13px; }
   .dz-hero { padding: 48px 24px 48px; }
@@ -893,9 +899,15 @@ button.dz-nav-cta { line-height: 1; }
   .dz-doc h3 { font-size: 18px; }
 }
 
-/* Small phones: once scrolled, Library + What's new + the CTA don't fit, so What's new stays hidden. */
-@media (max-width: 374px) {
+/* Phones: once scrolled, Library + What's new + Feedback + the CTA wrap to two rows, so What's new
+   (still in the footer) steps aside and leaves Library + Feedback. */
+@media (max-width: 480px) {
   .dz-nav.scrolled .dz-nav-whatsnew { display: none; }
+  .dz-nav.scrolled .dz-nav-feedback { margin-left: 14px; }
+}
+/* Small phones: once scrolled, Library + What's new + Feedback + the CTA don't fit, so What's new and Feedback stay hidden (Library only). */
+@media (max-width: 374px) {
+  .dz-nav.scrolled .dz-nav-feedback { display: none; }
 }
 /* Smallest phones: below 340px the word + the CTA leave no room, so the nav shows the icon only. */
 @media (max-width: 339px) {

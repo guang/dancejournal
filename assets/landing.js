@@ -43,14 +43,14 @@
         if (glyph) glyph.innerHTML = mobileApple ? APPLE_SVG : ANDROID_SVG;
         continue;
       }
-      el.parentNode.replaceChild(buildStoreMenu(el.className, i), el);
+      el.parentNode.replaceChild(buildStoreMenu(el.className, i, el.getAttribute('data-install-label')), el);
     }
   }
 
   // A menu button (WAI-ARIA menu-button pattern): Enter/Space/click opens it and focuses
   // the first store, arrows move between the two, Esc closes and returns focus, and a
   // click outside or tabbing away closes it.
-  function buildStoreMenu(btnClass, n) {
+  function buildStoreMenu(btnClass, n, label) {
     var wrap = document.createElement('div');
     wrap.className = 'dz-get';
     var btn = document.createElement('button');
@@ -60,7 +60,8 @@
     btn.setAttribute('aria-haspopup', 'menu');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'dz-get-menu-' + n);
-    btn.innerHTML = '<span>Get the app</span>' + CARET_SVG;
+    btn.innerHTML = '<span></span>' + CARET_SVG;
+    btn.firstChild.textContent = label || 'Get the app';
     var menu = document.createElement('div');
     menu.className = 'dz-get-menu';
     menu.id = 'dz-get-menu-' + n;
