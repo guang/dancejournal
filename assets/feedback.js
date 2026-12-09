@@ -39,9 +39,12 @@
   function row(p) {
     var li = el('li', 'fb-row');
     var vote = el('div', 'fb-vote');
-    vote.setAttribute('aria-label', (p.voteCount || 0) + (p.voteCount === 1 ? ' vote' : ' votes'));
+    var votes = p.voteCount || 0;
     vote.appendChild(upIcon());
-    vote.appendChild(el('span', '', String(p.voteCount || 0)));
+    var n = el('span', '', String(votes));
+    n.setAttribute('aria-hidden', 'true');
+    vote.appendChild(n);
+    vote.appendChild(el('span', 'fb-sr', votes + (votes === 1 ? ' vote' : ' votes')));
     var body = el('div', 'fb-body');
     body.appendChild(el('p', 'fb-title', p.title || ''));
     var meta = el('div', 'fb-meta');
@@ -49,9 +52,11 @@
     if (label) meta.appendChild(el('span', 'fb-chip', label));
     if (p.replyCount > 0) {
       var r = el('span', 'fb-replies');
-      r.setAttribute('aria-label', p.replyCount + (p.replyCount === 1 ? ' reply' : ' replies'));
       r.appendChild(chatIcon());
-      r.appendChild(el('span', '', String(p.replyCount)));
+      var rn = el('span', '', String(p.replyCount));
+      rn.setAttribute('aria-hidden', 'true');
+      r.appendChild(rn);
+      r.appendChild(el('span', 'fb-sr', p.replyCount + (p.replyCount === 1 ? ' reply' : ' replies')));
       meta.appendChild(r);
     }
     body.appendChild(meta);
@@ -85,11 +90,18 @@
   }
 
   showSkeleton();
-  fetch(FEEDBACK_URL, { headers: { Accept: 'application/json' } })
-    .then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+  // A slow or hung endpoint must reach the error state, not pulse forever.
+  var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+  fetch(FEEDBACK_URL, { headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
+    .then(function (res) { clearTimeout(timer); if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
     .then(function (data) {
       if (!data || !Array.isArray(data.posts)) throw new Error('bad shape');
       render(data.posts);
     })
-    .catch(function () { message("Couldn't load feature requests."); });
+    .catch(function (e) {
+      clearTimeout(timer);
+      if (window.console) console.error('feature requests:', e);
+      message("Couldn't load feature requests.");
+    });
 })();
