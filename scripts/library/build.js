@@ -64,8 +64,9 @@ const topics = DATA.topics
       ids, facet, rows: rows.filter((r) => r.ids.length),
     };
   })
-  // Storyboard Q1: a topic gets a web page only once it has a "Start here" row — a stranger needs a first step.
-  .filter((t) => CFG.styles[t.style] && t.rows.some((r) => r.id === 'start-here'))
+  // A topic gets a web page once it has a move in any row: its first row leads (Start here when it has one). A topic whose
+  // basic sits inside its explainers has no Start here on purpose (dj-library: the same opening twice looks broken).
+  .filter((t) => CFG.styles[t.style] && t.rows.some((r) => r.id !== 'more'))
   .sort((a, b) => a.shelfOrder - b.shelfOrder || a.title.localeCompare(b.title));
 
 // One page per move. A move listed in two topics lives under the first (by shelf order).
@@ -401,5 +402,5 @@ ${['/', '/changelog.html', '/feedback.html', ...indexed].map((u) => `  <url><loc
 
   const skipped = DATA.topics.filter((t) => !topics.some((x) => x.id === t.id)).map((t) => t.id);
   console.log(`built ${styles.length} style page(s), ${topics.length} topic page(s), ${Object.keys(moves).length} move page(s)` +
-    (skipped.length ? `; skipped (no Start here row yet): ${skipped.join(', ')}` : '') + `; INDEX_LIBRARY=${INDEX_LIBRARY}`);
+    (skipped.length ? `; skipped (no moves in a row yet): ${skipped.join(', ')}` : '') + `; INDEX_LIBRARY=${INDEX_LIBRARY}`);
 })().catch((e) => { console.error(e); process.exit(1); });
